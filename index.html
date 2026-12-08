@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Литературный профиль кузнеца Вакулы по повести Н. В. Гоголя «Ночь перед Рождеством».">
+<title>Вакула · Диканька</title>
+<link rel="stylesheet" href="style.css">
+<script src="profile.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="top-inner">
+<a class="brand" href="#profile"><span class="brand-mark" aria-hidden="true">❖</span> Диканька</a>
+<nav aria-label="Разделы профиля"><a href="#profile">Профиль</a><a href="#friends">Друзья</a><a href="#photos">Фотографии</a><a href="#wall">Стена</a></nav>
+<span class="edition">Рождественский сочельник</span>
+</div></header>
+<main class="page">
+<section class="hero paper" id="profile" aria-labelledby="name">
+<div class="cover"><img src="art/cover.webp" alt="Заснеженная Диканька в лунном свете"><span class="cover-caption"><span aria-hidden="true">✦</span> Диканька, под Рождество</span></div>
+<div class="identity">
+<button class="portrait" type="button" data-photo="portrait" aria-label="Открыть портрет Вакулы"><img src="art/vakula.webp" alt=""></button>
+<div class="person"><h1 id="name">Вакула</h1><p>Кузнец из Диканьки</p></div>
+<blockquote>«Люблю я Оксану!»</blockquote>
+</div>
+<dl class="facts"><div><dt>Где живу</dt><dd>Диканька</dd></div><div><dt>Сколько лет</dt><dd>уже взрослый</dd></div><div><dt>Моё ремесло</dt><dd>Кузнец</dd></div><div><dt>Для души</dt><dd>Рисую, храм расписываю</dd></div></dl>
+</section>
+<div class="columns">
+<aside class="sidebar">
+<section class="paper side-card" id="friends" aria-labelledby="friends-title">
+<div class="heading"><h2 id="friends-title">Друзья</h2><span class="count">6</span></div>
+<div id="friend-grid" class="friend-grid"></div>
+</section>
+<section class="paper side-card about" aria-labelledby="about-title">
+<h2 id="about-title">Обо мне</h2>
+<p>Я Вакула, Солохин сын. В Диканьке всякий знает мою кузню. Коли молот отложу, берусь за кисть. А уж ради Оксаны и до самого Петербурга доберусь!</p>
+</section>
+</aside>
+<div class="content">
+<section class="paper content-card" id="photos" aria-labelledby="photos-title">
+<div class="heading"><h2 id="photos-title">Мои фотографии</h2><span class="count">5</span></div>
+<div id="photo-grid" class="photo-grid"></div>
+</section>
+<section class="paper content-card bio" aria-label="Образование и карьера">
+<div><span class="emblem" aria-hidden="true">✎</span><div><h2>Образование</h2><p>Кистью и молотом сам выучился владеть.</p></div></div>
+<div><span class="emblem" aria-hidden="true">⚒</span><div><h2>Карьера</h2><p>Кую в Диканьке. А ещё расписываю храм.</p></div></div>
+</section>
+<section class="paper content-card wall" id="wall" aria-labelledby="wall-title">
+<div class="heading wall-heading"><h2 id="wall-title">Стена</h2><div class="filters" role="group" aria-label="Записи на стене"><button type="button" data-filter="all" aria-pressed="true">Все записи</button><button type="button" data-filter="mine" aria-pressed="false">Мои записи</button></div></div>
+<div id="posts"></div>
+</section>
+</div>
+</div>
+<footer><span aria-hidden="true">❖</span> По повести Н. В. Гоголя «Ночь перед Рождеством» <span class="footer-divider">·</span> «Вечера на хуторе близ Диканьки»</footer>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-title"><button type="button" class="close" aria-label="Закрыть">×</button><img id="viewer-image" alt=""><div class="viewer-copy"><h2 id="viewer-title"></h2><p id="viewer-description"></p></div><div class="viewer-nav"><button type="button" id="prev" aria-label="Предыдущая фотография">‹</button><button type="button" id="next" aria-label="Следующая фотография">›</button></div></dialog>
+</body>
+</html>
