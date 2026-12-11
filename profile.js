@@ -1,4 +1,7 @@
-const photos = [
+const profile = typeof oksanaProfile === 'undefined' ? null : oksanaProfile;
+const likesKey = profile?.likesKey ?? 'vakula-wall-likes';
+
+const photos = profile?.photos ?? [
   { image: 'church', title: 'Расписываю храм', description: 'В кузне молот звенит, а под церковным сводом у меня кисть в руке.' },
   { image: 'flight', title: 'Лечу с чёртом', description: 'Оседлал я нечистого, и помчались мы в Петербург над снегами.' },
   { image: 'forge', title: 'Тружусь в кузне', description: 'Покуда железо горячо, молоту моему отдыха нет.' },
@@ -6,7 +9,7 @@ const photos = [
   { image: 'oksana-scene', title: 'Повидал Оксану', description: 'А Оксана уж и без черевичек согласна была за меня пойти.' }
 ];
 
-const friends = [
+const friends = profile?.friends ?? [
   { image: 'oksana', title: 'Оксана', description: 'Дочка Чуба. Ради неё я и за черевичками к царице отправился.' },
   { image: 'solokha', title: 'Солоха', description: 'Моя матушка. Говорят, по ночам на метле летает.' },
   { image: 'devil', title: 'Чёрт', description: 'Доставил меня в Петербург. Всю дорогу ворчал.' },
@@ -15,7 +18,7 @@ const friends = [
   { image: 'panas', title: 'Кум Панас', description: 'Чубов кум. Вместе они отправились в гости в самый разгар метели.' }
 ];
 
-const portrait = { image: 'vakula', title: 'Вакула', description: 'Кузнец из Диканьки.' };
+const portrait = profile?.portrait ?? { image: 'vakula', title: 'Вакула', description: 'Кузнец из Диканьки.' };
 const art = (name) => 'art/' + name + '.webp';
 
 document.querySelector('#photo-grid').innerHTML = photos.map((photo, index) =>
@@ -26,7 +29,7 @@ document.querySelector('#friend-grid').innerHTML = friends.map((friend, index) =
   '<button class="friend" type="button" data-friend="' + index + '"><img src="' + art(friend.image) + '" alt=""><span>' + friend.title + '</span></button>'
 ).join('');
 
-const posts = [
+const posts = profile?.posts ?? [
   { author: friends[0], date: 'Рождественское утро', text: 'С Рождеством, Вакула! Приходи к нам, как отзвонят. А черевички можешь и дома оставить. Я и так тебе рада.', likes: 12 },
   { author: portrait, date: 'Рождественское утро · поделился записью', text: 'Вот бы и у меня в кузне клещи сами в руки прыгали!', quote: { author: friends[3], date: 'В сочельник', text: 'Коли вареник никак не летит тебе в рот, проверь сперва сметану. Без доброй сметаны и варенику лететь неохота.' }, likes: 9 },
   { author: friends[1], date: 'В сочельник', text: 'С Рождеством, сынку! Вернёшься с мороза, заходи в хату. Кутья на столе, да и узвар ещё тёплый.', likes: 6 },
@@ -37,7 +40,7 @@ const byline = (post) => '<header class="byline"><img src="' + art(post.author.i
 const wall = document.querySelector('#posts');
 const likes = new Set();
 try {
-  for (const index of JSON.parse(localStorage.getItem('vakula-wall-likes') || '[]')) likes.add(index);
+  for (const index of JSON.parse(localStorage.getItem(likesKey) || '[]')) likes.add(index);
 } catch {}
 
 wall.innerHTML = posts.map((post, index) => {
@@ -62,7 +65,7 @@ for (const button of wall.querySelectorAll('.react')) {
     if (likes.has(index)) likes.delete(index);
     else likes.add(index);
     showLike(button);
-    try { localStorage.setItem('vakula-wall-likes', JSON.stringify([...likes])); } catch {}
+    try { localStorage.setItem(likesKey, JSON.stringify([...likes])); } catch {}
   });
 }
 
